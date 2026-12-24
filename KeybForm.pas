@@ -280,7 +280,7 @@ begin
     begin
       if X <  61 then kk := ord('!') else
       if X <  89 then kk := ord('"') else
-      if X < 117 then kk := ord('£') else
+      if X < 117 then kk := $A3 else       // pound sign
       if X < 145 then kk := ord('$') else
       if X < 173 then kk := ord('%') else
       if X < 202 then kk := ord('^') else

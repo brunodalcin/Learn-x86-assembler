@@ -62,7 +62,7 @@ var
 
 implementation
 
-uses Assem;
+uses Assem, AnsiText;
 
 {$R *.DFM}
 
@@ -163,7 +163,7 @@ begin
     end
     else if RadioButtonASCII.checked then
     begin
-      result := ' ' + chr($FF AND aaa.ram[addr].opHex)
+      result := ' ' + ByteToText(aaa.ram[addr].opHex)
     end
     else if RadioButtonSource.checked then
     begin

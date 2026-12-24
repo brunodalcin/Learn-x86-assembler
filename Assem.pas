@@ -25,7 +25,7 @@ unit Assem;
 interface
 
 uses
-  SysUtils, WinTypes, WinProcs, Messages, Classes, Graphics, Controls,
+  SysUtils, Windows, Messages, Classes, Graphics, Controls,
   Forms, Dialogs, ExtCtrls;
 
 const
@@ -60,7 +60,7 @@ const
   RegNotExi = 'Invalid register in machine code.';
 
 type
-  TBuffer = array[0..32767] of char;
+  TBuffer = array[0..32767] of AnsiChar;     { bytes of the source file }
 
   tokNode = class(TObject)
     isSourceLabel : Boolean;
@@ -172,7 +172,8 @@ var
 implementation
 
 uses Mainform, Stepper, Maze, Heater, Vdu_form,
-     keyBin, tLight, sevSeg, lift, ramHex, KeybForm, KeyPadFm;
+     keyBin, tLight, sevSeg, lift, ramHex, KeybForm, KeyPadFm,
+     AnsiText;
 
 {$R *.DFM}
 
@@ -533,12 +534,12 @@ begin
 
   for i := 1 to l do
   begin
-    if (i = 1) and (not (s[i] in ['a'..'z', 'A'..'Z', '_'])) then
+    if (i = 1) and (not CharInSet(s[i], ['a'..'z', 'A'..'Z', '_'])) then
     begin
       ok := false;
       break
     end
-    else if (not (s[i] in ['0'..'9', 'a'..'z', 'A'..'Z', '_'])) then
+    else if (not CharInSet(s[i], ['0'..'9', 'a'..'z', 'A'..'Z', '_'])) then
     begin
       ok := false;
       break
@@ -846,6 +847,8 @@ Var i, j       : smallInt;
     atLineEnd  : Boolean;
     f          : file;
     buf        : ^TBuffer;
+    bytes      : AnsiString;
+    source     : string;
     numGot     : Integer;
 
         procedure addToken(s : String; aSelStart, aSelLength : integer);
@@ -900,6 +903,11 @@ begin
   blockRead(f, buf^, sizeOf(TBuffer), numGot);
   system.closeFile(f);
 
+  { From here on, count characters and not bytes, as memoSource does. }
+  setString(bytes, PAnsiChar(buf), numGot);
+  source := string(bytes);
+  numGot := length(source);
+
   if numGot <> FormMain.memoSource.getTextLen then
   begin
     messageDlg('Block read error', mtError, [mbOK], 0)
@@ -907,7 +915,7 @@ begin
 
   while i < numGot do
   begin
-    s := buf^[i];
+    s := source[i + 1];
 
     case s of
       ',',   '[',   ']' :
@@ -1750,7 +1758,7 @@ begin
         aNode.token     := arg1.token[i];
         aNode.selStart  := arg1.selStart;
         aNode.selLength := arg1.selLength;
-        aNode.setTokenValues(ord(arg1.token[i]));
+        aNode.setTokenValues(CharToByte(arg1.token[i]));
 
         generate(aNode);
 

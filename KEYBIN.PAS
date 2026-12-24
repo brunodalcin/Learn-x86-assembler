@@ -25,7 +25,7 @@ unit Keybin;
 interface
 
 uses
-  SysUtils, WinTypes, WinProcs, Messages, Classes, Graphics, Controls,
+  SysUtils, Windows, Messages, Classes, Graphics, Controls,
   Forms, Dialogs, StdCtrls;
 
 type
@@ -47,7 +47,7 @@ var
 
 implementation
 
-Uses MainForm, Assem;
+Uses MainForm, Assem, AnsiText;
 
 {$R *.DFM}
 
@@ -59,7 +59,7 @@ begin
   end
   else
   begin
-    aaa.regAssign(AL, ord(key), dontSetFlags);
+    aaa.regAssign(AL, CharToByte(key), dontSetFlags);
     aaa.continuous := formMain.wasContinuous;
   end;
 

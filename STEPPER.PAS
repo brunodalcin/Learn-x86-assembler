@@ -25,7 +25,7 @@ unit Stepper;
 interface
 
 uses
-  Forms, Graphics, Classes, Controls, ExtCtrls, WinProcs;
+  Forms, Graphics, Classes, Controls, ExtCtrls, Windows;
 
 type
   TformStep = class(TForm)

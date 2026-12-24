@@ -49,7 +49,7 @@ var
 
 implementation
 
-uses Assem;
+uses Assem, AnsiText;
 
 {$R *.DFM}
 
@@ -78,7 +78,7 @@ begin
       end
       else
       begin
-        canvas.textOut(xx * x, zz + yy * y, chr(aaa.ram[16 * ($C + y) + x].opHex))
+        canvas.textOut(xx * x, zz + yy * y, ByteToText(aaa.ram[16 * ($C + y) + x].opHex))
       end
     end
   end

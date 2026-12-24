@@ -25,10 +25,10 @@ unit Mainform;
 interface
 
 uses
-  SysUtils, WinTypes, Messages, Classes, Graphics, Controls,
-  Forms, Dialogs, ExtCtrls, StdCtrls, Menus, TabNotBk, Assem,
+  SysUtils, Windows, Messages, Classes, Graphics, Controls,
+  Forms, Dialogs, ExtCtrls, StdCtrls, Menus, Assem,
   Grids, Buttons, iniFiles, TLight, SevSeg, Stepper, Maze, Heater,
-  Vdu_form, keyBin, Printers, WinProcs, lift, ComCtrls, ShellAPI;
+  Vdu_form, keyBin, Printers, lift, ComCtrls, ShellAPI;
 
 type
   IndexNode = class(TObject)

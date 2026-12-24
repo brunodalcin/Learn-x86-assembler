@@ -25,7 +25,7 @@ unit Lift;    // BevelLift Top = 232   Left = 45   Width = 66   Height = 86
 interface
 
 uses
-  SysUtils, WinTypes, WinProcs, Messages, Classes, Graphics, Controls,
+  SysUtils, Windows, Messages, Classes, Graphics, Controls,
   Forms, Dialogs, ExtCtrls, Buttons, StdCtrls, Assem;
 
 type

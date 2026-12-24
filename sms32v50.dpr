@@ -26,6 +26,7 @@ uses
   Forms,
   Mainform in 'Mainform.pas' {FormMain},
   Assem    in 'Assem.pas'    {aaa},
+  AnsiText in 'AnsiText.pas',
   formAbt  in 'Formabt.pas'  {formAboutBox},
   Heater   in 'Heater.pas'   {formHeat},
   Keybin   in 'Keybin.pas'   {FormKeybIn},
