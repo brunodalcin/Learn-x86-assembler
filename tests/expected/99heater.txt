@@ -1,0 +1,54 @@
+ok TRUE
+--- list file
+; LIST FILE : SUCCESS : No errors found.
+;
+; This shows the machine code that was generated and
+; the addresses at which the codes were stored.
+;
+; ===== Heater and Thermostst on Port 03 ==========================
+; ===== 99Heater.asm ==============================================
+; ===== Heater and Thermostst on Port 03 ==========================
+	MOV	AL,0	; [00]  D0 00 00	; Code to turn the heater off
+	OUT	03	; [04]  F1 03		; Send code to the heater
+			;		
+	IN	03	; [06]  F0 03		; Input from Port 03
+	AND	AL,1	; [07]  BA 00 01	; Mask off left seven bits
+	JZ	COLD	; [0A]  C1 03		; If the result is zero, turn the heater on
+	HALT		; [0C]  00		; Quit
+			;		
+COLD:			;		
+	MOV	AL,80	; [0D]  D0 00 80	; Code to turn the heater on
+	OUT	03	; [11]  F1 03		; Send code to the heater
+	END		; [12]  00	
+;
+; SUCCESS : No errors found.
+--- registers: AL BL CL DL IP SP SR
+00 00 00 00 03 BF 00
+00 00 00 00 05 BF 00
+00 00 00 00 07 BF 00
+00 00 00 00 0A BF 02
+00 00 00 00 0D BF 02
+80 00 00 00 10 BF 02
+80 00 00 00 12 BF 02
+80 00 00 00 12 BF 02
+--- memory
+D0 00 00 F1 03 F0 03 BA 00 01 C1 03 00 D0 00 80
+F1 03 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20
+20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20
+20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20
+20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20
+--- events
+show TformHeat
+Heater 00
+Heater 80

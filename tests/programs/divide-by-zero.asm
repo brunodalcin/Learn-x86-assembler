@@ -1,0 +1,4 @@
+ MOV AL,5
+ MOV BL,0
+ DIV AL,BL
+ END

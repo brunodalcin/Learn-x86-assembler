@@ -1,0 +1,39 @@
+ok TRUE
+--- list file
+; LIST FILE : SUCCESS : No errors found.
+;
+; This shows the machine code that was generated and
+; the addresses at which the codes were stored.
+;
+; ===== WORK OUT 2 PLUS 2 ======================================
+	CLO		; [00]  FE		; Close unwanted windows.
+	MOV	AL,2	; [01]  D0 00 02	; Copy a 2 into the AL register.
+	MOV	BL,2	; [04]  D0 01 02	; Copy a 2 into the BL register.
+	ADD	AL,BL	; [07]  A0 00 01	; Add AL to BL. Answer goes into AL.
+	END		; [0A]  00	
+;
+; SUCCESS : No errors found.
+--- registers: AL BL CL DL IP SP SR
+00 00 00 00 01 BF 00
+02 00 00 00 04 BF 00
+02 02 00 00 07 BF 00
+04 02 00 00 0A BF 00
+04 02 00 00 0A BF 00
+--- memory
+FE D0 00 02 D0 01 02 A0 00 01 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20
+20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20
+20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20
+20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20
+--- events
