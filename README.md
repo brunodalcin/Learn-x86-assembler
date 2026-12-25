@@ -1,7 +1,7 @@
 # Learn-x86-assembler
 
-> **Modified fork, December 2026.** This branch updates the simulator from Delphi 6 to Delphi 13.
-> What changed, and what has not been tested yet: [MIGRATION.md](MIGRATION.md).
+> **Modified fork, December 2026.** The simulator now builds in Delphi 13, for Win32 and Win64.
+> What changed, how it was tested, and what was not: [MIGRATION.md](MIGRATION.md).
 
 Learn how to write x86 style assembly code to control simulated hardware - Delphi 6 - Freeware - Needs updating!
 
